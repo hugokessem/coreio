@@ -1350,6 +1350,7 @@ func (c *CBECoreAPI) RevertFundTransfer(ctx context.Context, param RevertFundTra
 	}
 
 	xmlRequest := revertfundtransfer.NewRevertFundTransfer(params)
+	fmt.Println("-->[0][RevertFundTransfer] xml request: ", xmlRequest)
 	headers := map[string]string{
 		Key: Value,
 	}
@@ -1357,6 +1358,7 @@ func (c *CBECoreAPI) RevertFundTransfer(ctx context.Context, param RevertFundTra
 		Timeout:    timeout,
 		MaxRetries: maxRetries,
 	}, headers)
+	fmt.Println("-->[1][RevertFundTransfer] response: ", resp)
 
 	if err != nil {
 		return nil, err
@@ -1364,11 +1366,13 @@ func (c *CBECoreAPI) RevertFundTransfer(ctx context.Context, param RevertFundTra
 	defer resp.Body.Close()
 
 	responseData, err := io.ReadAll(resp.Body)
+	fmt.Println("-->[2][RevertFundTransfer] response data: ", string(responseData))
 	if err != nil {
 		return nil, err
 	}
 
 	result, err := revertfundtransfer.ParseRevertFundTransferSOAP(string(responseData))
+	fmt.Println("-->[3][RevertFundTransfer] result: ", result)
 	if err != nil {
 		return nil, err
 	}
