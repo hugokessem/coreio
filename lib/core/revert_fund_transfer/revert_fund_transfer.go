@@ -65,10 +65,10 @@ type RevertFundTransferDetail struct {
 
 type RevertFundTransferResponse struct {
 	Status *struct {
-		SuccessIndicator string `xml:"successIndicator"`
-		TransactionID    string `xml:"transactionId"`
-		Application      string `xml:"application"`
-		MessageId        string `xml:"messageId"`
+		SuccessIndicator string   `xml:"successIndicator"`
+		TransactionID    string   `xml:"transactionId"`
+		Application      string   `xml:"application"`
+		Messages         []string `xml:"messages"`
 	} `xml:"Status"`
 	FundTransferType *RevertFundTransferDetail `xml:"FUNDSTRANSFERType"`
 }
@@ -97,14 +97,16 @@ func ParseRevertFundTransferSOAP(xmlData string) (*RevertFundTransferResult, err
 		if strings.ToLower(resp.Status.SuccessIndicator) != "success" {
 			return &RevertFundTransferResult{
 				Success:  false,
-				Messages: []string{"API returned failure"},
+				Messages: resp.Status.Messages,
+				Detail:   nil,
 			}, nil
 		}
 
 		if resp.FundTransferType == nil {
 			return &RevertFundTransferResult{
 				Success:  true,
-				Messages: []string{},
+				Messages: resp.Status.Messages,
+				Detail:   nil,
 			}, nil
 		}
 
