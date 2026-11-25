@@ -16,13 +16,14 @@ type RevertFundTransferParams struct {
 }
 
 func NewRevertFundTransfer(param Params) string {
+	companyCode := "ET0010162"
 	return fmt.Sprintf(`
 	<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cbes="http://temenos.com/CBESUPERAPP">
     <soapenv:Header/>
     <soapenv:Body>
         <cbes:AccountTransferReversal>
             <WebRequestCommon>
-                <company/>
+                <company>%s</company>
                 <password>%s</password>
                 <userName>%s</userName>
             </WebRequestCommon>
@@ -32,7 +33,7 @@ func NewRevertFundTransfer(param Params) string {
             </FUNDSTRANSFERFTREVERSESUPERAPPType>
         </cbes:AccountTransferReversal>
     </soapenv:Body>
-</soapenv:Envelope>`, param.Password, param.Username, param.TransactionID)
+</soapenv:Envelope>`, companyCode, param.Password, param.Username, param.TransactionID)
 }
 
 type Envelope struct {
