@@ -68,6 +68,7 @@ type MiniStatementResponse struct {
 	CustomerNumber  string `xml:"CUS"`
 	Currency        string `xml:"DCCY"`
 	StartingBalance string `xml:"AMTBFWD"`
+	AdditionalInfo  string `xml:"DORIGTEXT"`
 	EndBalance      string `xml:"TOTAL"`
 	Group           *struct {
 		Details []MiniStatementDetail `xml:"mACCTSTMTRGSUPERAPPDetailType"`
