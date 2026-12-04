@@ -21,6 +21,7 @@ import (
 	frauddetection "github.com/hugokessem/coreio/lib/core/fraud_detection"
 	namelookup "github.com/hugokessem/coreio/lib/core/name_lookup"
 	splitpayment "github.com/hugokessem/coreio/lib/core/split_payment"
+	verifyft "github.com/hugokessem/coreio/lib/core/yabex/verify_ft"
 	"github.com/redis/go-redis/v9"
 	"gitlab.com/bersufekadgetachew/cbe-super-app-shared/shared/survey"
 
@@ -64,6 +65,7 @@ import (
 	"github.com/hugokessem/coreio/utils"
 )
 
+type YabexFundTransferVerifyParam = verifyft.YabexFundTransferVerifyParams
 type BillPaymentVerifyParam = billpaymentverify.BillPaymentVerifyParam
 type BillPaymentVerifyResult = billpaymentverify.BillPaymentVerifyResult
 
@@ -1377,6 +1379,48 @@ func (c *CBECoreAPI) RevertFundTransfer(ctx context.Context, param RevertFundTra
 		return nil, err
 	}
 
+	return result, nil
+}
+
+func (c *CBECoreAPI) YabexFundTransferVerify(ctx context.Context, param YabexFundTransferVerifyParam) (*FundTransferVerifyResult, error) {
+	params := verifyft.Params{
+		Username:            c.config.Username,
+		Password:            c.config.Password,
+		DebitAccountNumber:  param.DebitAccountNumber,
+		DebitCurrency:       param.DebitCurrency,
+		DebitAmount:         param.DebitAmount,
+		CreditAccountNumber: param.CreditAccountNumber,
+		MerchantServiceCode: param.MerchantServiceCode,
+		SourceChannel:       param.SourceChannel,
+		SuperappRole:        param.SuperappRole,
+		ClientReference:     param.ClientReference,
+		ServiceCode:         param.ServiceCode,
+		SuperappUserCode:    param.SuperappUserCode,
+	}
+
+	xmlRequest := verifyft.NewYabexFundTransferVerify(params)
+	headers := map[string]string{
+		Key: Value,
+	}
+
+	resp, err := utils.DoPost(ctx, c.config.Url, xmlRequest, utils.Config{
+		Timeout:    timeout,
+		MaxRetries: maxRetries,
+	}, headers)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	responseData, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+
+	result, err := verifyft.ParseYabexFundTransferVerifySOAP(string(responseData))
+	if err != nil {
+		return nil, err
+	}
 	return result, nil
 }
 
