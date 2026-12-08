@@ -17,6 +17,7 @@ import (
 	billpaymentverify "github.com/hugokessem/coreio/lib/core/bill_payment/bill_payment_verify"
 	cardreplace "github.com/hugokessem/coreio/lib/core/card/card_replace"
 	cardrequest "github.com/hugokessem/coreio/lib/core/card/card_request"
+	"github.com/hugokessem/coreio/lib/core/cob"
 	"github.com/hugokessem/coreio/lib/core/fayda"
 	frauddetection "github.com/hugokessem/coreio/lib/core/fraud_detection"
 	namelookup "github.com/hugokessem/coreio/lib/core/name_lookup"
@@ -70,6 +71,8 @@ type BillPaymentVerifyParam = billpaymentverify.BillPaymentVerifyParam
 type BillPaymentVerifyResult = billpaymentverify.BillPaymentVerifyResult
 
 type ExchangeRatesResult = exchangerate.ExchangeRateResult
+type COBStatusParam = cob.COBStatusParam
+type COBStatusResult = cob.COBStatusResult
 type AccountLookupParam = accountlookup.AccountLookupParam
 type AccountLookupResult = accountlookup.AccountLookupResult
 type AccountListParam = accountlist.AccountListParams
@@ -227,6 +230,7 @@ type CBECoreAPIInterface interface {
 
 	StatusCheck(ctx context.Context, param StatusCheckParam) (*StatusCheckResult, error)
 	ExchangeRates(ctx context.Context) (*ExchangeRatesResult, error)
+	CheckCOBStatus(ctx context.Context, param COBStatusParam) (*COBStatusResult, error)
 	CustomerDetail(ctx context.Context, param CustomerDetailParam) (*CustomerDetailResult, error)
 
 	SplitPayment(ctx context.Context, param SplitPaymentParam) (*SplitPaymentResult, error)
@@ -1282,6 +1286,35 @@ func (c *CBECoreAPI) ServiceLimit(ctx context.Context, param ServiceLimitParam) 
 		return nil, err
 	}
 
+	return result, nil
+}
+
+func (c *CBECoreAPI) CheckCOBStatus(ctx context.Context, param COBStatusParam) (*COBStatusResult, error) {
+	params := cob.Params{
+		Username: c.config.Username,
+		Password: c.config.Password,
+		Company:  param.Company,
+	}
+	xmlRequest := cob.NewCheckCOBStatus(params)
+	headers := map[string]string{
+		Key: Value,
+	}
+	resp, err := utils.DoPost(ctx, c.config.Url, xmlRequest, utils.Config{
+		Timeout:    timeout,
+		MaxRetries: maxRetries,
+	}, headers)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	responseData, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+	result, err := cob.ParseCheckCOBStatusSOAP(string(responseData))
+	if err != nil {
+		return nil, err
+	}
 	return result, nil
 }
 
