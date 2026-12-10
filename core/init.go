@@ -47,6 +47,7 @@ import (
 	lockedamountft "github.com/hugokessem/coreio/lib/core/locked_amount/locked_amount_ft"
 	lockedamountlist "github.com/hugokessem/coreio/lib/core/locked_amount/locked_amount_list"
 	lockedamountrelease "github.com/hugokessem/coreio/lib/core/locked_amount/locked_amount_release"
+	ftdetail "github.com/hugokessem/coreio/lib/core/mini_statement/ft_detail"
 	ministatementbydaterange "github.com/hugokessem/coreio/lib/core/mini_statement/mini_statement_by_date_range"
 	ministatementbylimit "github.com/hugokessem/coreio/lib/core/mini_statement/mini_statement_by_limit"
 	phonelookup "github.com/hugokessem/coreio/lib/core/phone_lookup"
@@ -125,6 +126,8 @@ type MiniStatementByLimitParams = ministatementbylimit.MiniStatementByLimitParam
 type MiniStatementByLimitResult = ministatementbylimit.MiniStatementByLimitResult
 type MiniStatementByDateRangeParam = ministatementbydaterange.MiniStatementByDateRangeParam
 type MiniStatementByDateRangeResult = ministatementbydaterange.MiniStatementByDateRangeResult
+type FTDetailParam = ftdetail.FTDetailParam
+type FTDetailResult = ftdetail.FTDetailResult
 
 type CustomerLookupParam = customerlookup.CustomerLookupParam
 type CustomerLookupResult = customerlookup.CustomerLookupResult
@@ -216,6 +219,7 @@ type CBECoreAPIInterface interface {
 
 	MiniStatementByLimit(ctx context.Context, param MiniStatementByLimitParams) (*MiniStatementByLimitResult, error)
 	MiniStatementByDateRange(ctx context.Context, param MiniStatementByDateRangeParam) (*MiniStatementByDateRangeResult, error)
+	FTDetail(ctx context.Context, param FTDetailParam) (*FTDetailResult, error)
 
 	PhoneLookup(ctx context.Context, param PhoneLookupParam) (*PhoneLookupResult, error)
 
@@ -2101,6 +2105,35 @@ func (c *CBECoreAPI) MiniStatementByDateRange(ctx context.Context, param MiniSta
 	}
 
 	result, err := ministatementbydaterange.ParseMiniStatementByDateRangeSOAP(string(responseData))
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+func (c *CBECoreAPI) FTDetail(ctx context.Context, param FTDetailParam) (*FTDetailResult, error) {
+	params := ftdetail.Params{
+		Username:    c.config.Username,
+		Password:    c.config.Password,
+		FTReference: param.FTReference,
+	}
+	xmlRequest := ftdetail.NewFTDetail(params)
+	headers := map[string]string{
+		Key: Value,
+	}
+	resp, err := utils.DoPost(ctx, c.config.Url, xmlRequest, utils.Config{
+		Timeout:    timeout,
+		MaxRetries: maxRetries,
+	}, headers)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	responseData, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+	result, err := ftdetail.ParseFTDetailSOAP(string(responseData))
 	if err != nil {
 		return nil, err
 	}
