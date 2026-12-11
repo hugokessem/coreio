@@ -150,6 +150,7 @@ type FundTransferDetail struct {
 	DebitReference       string   `xml:"DEBITTHEIRREF"`
 	CreditReference      string   `xml:"CREDITTHEIRREF"`
 	CreditAccountNumber  string   `xml:"CREDITACCTNO"`
+	DebitEmail           string   `xml:"EMAIL"`
 	CurrencyMarketCredit string   `xml:"CURRENCYMKTCR"`
 	CreditCurrency       string   `xml:"CREDITCURRENCY"`
 	CreditValidationDare string   `xml:"CREDITVALUEDATE"`
@@ -461,6 +462,7 @@ func ParseFundTransferVerifySOAP(xmlData string) (*FundTransferVerifyResult, err
 				DisasterReservedFund:               disasterRecoveryFundWithCurrency,
 				OriginalPaidAmount:                 originalPaidAmountWithCurrency,
 				TotalCommisionWithComission:        totalServiceChargeWithCurrency,
+				DebitEmail:                         resp.FundTransferType.DebitEmail,
 				Segment:                            resp.FundTransferType.Segment,
 				DailyTransaction:                   resp.FundTransferType.DailyTransaction,
 				AccountCategory:                    resp.FundTransferType.AccountCategory,
