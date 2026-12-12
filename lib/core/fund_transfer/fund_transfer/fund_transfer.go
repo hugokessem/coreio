@@ -95,6 +95,15 @@ func NewFundTransfer(params Params) string {
 		return "Both CreditAmount and DebitAmount cannot be provided together!"
 	}
 
+	var paymentDetails string
+	if len(params.PaymentDetail) > 0 {
+		paymentDetails = fmt.Sprintf(`
+			<fun:gPAYMENTDETAILS g="1">
+				<fun:PAYMENTDETAILS>%s</fun:PAYMENTDETAILS>
+			</fun:gPAYMENTDETAILS>
+		`, strings.Join(params.PaymentDetail, "\n"))
+	}
+
 	if params.CreditCurrency == params.DebitCurrency || params.DebitAmount != "" {
 		details = append(details, fmt.Sprintf(`
 			<fun:DEBITACCTNO>%s</fun:DEBITACCTNO>
@@ -131,9 +140,7 @@ func NewFundTransfer(params Params) string {
 				<OfsFunction></OfsFunction>
 				<FUNDSTRANSFERFTTXNSUPERAPPType id="">
 					%s
-					<fun:gPAYMENTDETAILS g="1">
-						<fun:PAYMENTDETAILS>%s</fun:PAYMENTDETAILS>
-					</fun:gPAYMENTDETAILS>
+					%s
 					<fun:ClientReference>%s</fun:ClientReference>
 					<fun:ServiceCode>%s</fun:ServiceCode>
 					<fun:CustomerRole>%s</fun:CustomerRole>
@@ -143,7 +150,7 @@ func NewFundTransfer(params Params) string {
 			</cbes:AccountTransfer>
 		</soapenv:Body>
 		</soapenv:Envelope>
-`, companyCode, params.Password, params.Username, strings.Join(details, "\n"), params.PaymentDetail, params.TransactionID, params.ServiceCode, params.CustomerSegment, params.ChannelType, userCode)
+`, companyCode, params.Password, params.Username, strings.Join(details, "\n"), paymentDetails, params.TransactionID, params.ServiceCode, params.CustomerSegment, params.ChannelType, userCode)
 }
 
 type Envelope struct {
