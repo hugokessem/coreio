@@ -33,7 +33,7 @@ func TestIntegrationFundTransfer(t *testing.T) {
 		TransactionID:       clientReference.String()[20:],
 		DebitReference:      "DEBIT NARRATIVE",
 		CreditReference:     "CREDIT NARRATIVE",
-		PaymentDetail:       "TEST PAYMENT",
+		PaymentDetail:       []string{"TEST PAYMENT"},
 		ServiceCode:         "CBE",
 		ChannelType:         "APP",
 		CustomerSegment:     "MASS",

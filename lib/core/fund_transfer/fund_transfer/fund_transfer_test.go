@@ -25,7 +25,7 @@ func TestNewFundTransfer(t *testing.T) {
 				CreditReference:     "CREDIT NARRATIVE",
 				DebitAmount:         "50",
 				TransactionID:       "12385824578895",
-				PaymentDetail:       "TEST PAYMENT",
+				PaymentDetail:       []string{"TEST PAYMENT"},
 				ServiceCode:         "GLOBAL",
 			},
 			expect: []string{
@@ -58,7 +58,7 @@ func TestNewFundTransfer(t *testing.T) {
 				CreditReference:     "Received payment",
 				DebitAmount:         "1500.75",
 				TransactionID:       "TXN123456",
-				PaymentDetail:       "Urgent transfer",
+				PaymentDetail:       []string{"Urgent transfer"},
 				ServiceCode:         "GLOBAL",
 			},
 			expect: []string{
@@ -81,7 +81,7 @@ func TestNewFundTransfer(t *testing.T) {
 				CreditReference:     "Received USD payment",
 				DebitAmount:         "500.00",
 				TransactionID:       "TXN789012",
-				PaymentDetail:       "International payment",
+				PaymentDetail:       []string{"International payment"},
 				ServiceCode:         "GLOBAL",
 			},
 			expect: []string{

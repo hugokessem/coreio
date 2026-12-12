@@ -24,7 +24,7 @@ type Params struct {
 	CreditReference     string
 	DebitAmount         string
 	TransactionID       string
-	PaymentDetail       string
+	PaymentDetail       []string
 	ServiceCode         string
 	CustomerSegment     string
 	ChannelType         string
@@ -57,7 +57,7 @@ type FundTransferParam struct {
 	DebitReference      string
 	CreditReference     string
 	TransactionID       string
-	PaymentDetail       string
+	PaymentDetail       []string
 	ServiceCode         string // service type
 	CustomerSegment     string // role
 	ChannelType         string // ussd, app, internet_banking
