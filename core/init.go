@@ -343,10 +343,12 @@ func (c *CBECoreAPI) BillPayment(ctx context.Context, param BillPaymentParam) (*
 		CreditAmount:        param.CreditAmount,
 	}
 
+	fmt.Println("params", params)
 	xmlRequest := billpayment.NewBillPayment(params)
 	headers := map[string]string{
 		Key: Value,
 	}
+	fmt.Println("xmlRequest", xmlRequest)
 	resp, err := utils.DoPost(ctx, c.config.Url, xmlRequest, utils.Config{
 		Timeout:    timeout,
 		MaxRetries: maxRetries,
@@ -358,11 +360,13 @@ func (c *CBECoreAPI) BillPayment(ctx context.Context, param BillPaymentParam) (*
 
 	defer resp.Body.Close()
 	responseData, err := io.ReadAll(resp.Body)
+	fmt.Println("responseData", string(responseData))
 	if err != nil {
 		return nil, err
 	}
 
 	result, err := billpayment.ParseBillPaymentSOAP(string(responseData))
+	fmt.Println("result", result)
 	if err != nil {
 		return nil, err
 	}

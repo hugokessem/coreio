@@ -97,11 +97,15 @@ func NewFundTransfer(params Params) string {
 
 	var paymentDetails string
 	if len(params.PaymentDetail) > 0 {
+		lines := make([]string, len(params.PaymentDetail))
+		for i, v := range params.PaymentDetail {
+			lines[i] = fmt.Sprintf("<fun:PAYMENTDETAILS>%s</fun:PAYMENTDETAILS>", v)
+		}
 		paymentDetails = fmt.Sprintf(`
 			<fun:gPAYMENTDETAILS g="1">
-				<fun:PAYMENTDETAILS>%s</fun:PAYMENTDETAILS>
-			</fun:gPAYMENTDETAILS>
-		`, strings.Join(params.PaymentDetail, "\n"))
+				%s
+			</fun:gPAYMENTDETAILS>`,
+			strings.Join(lines, "\n"))
 	}
 
 	if params.CreditCurrency == params.DebitCurrency || params.DebitAmount != "" {
