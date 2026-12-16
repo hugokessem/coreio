@@ -503,6 +503,7 @@ func (c *CBECoreAPI) AccountCreation(ctx context.Context, param AccountCreationP
 	params := accountcreation.Params{
 		Username:       c.config.Username,
 		Password:       c.config.Password,
+		Company:        param.Company,
 		AccountOfficer: param.AccountOfficer,
 		CustomerNumber: param.CustomerNumber,
 		Category:       param.Category,

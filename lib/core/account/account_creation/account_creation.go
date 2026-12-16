@@ -9,6 +9,7 @@ import (
 type Params struct {
 	Username       string
 	Password       string
+	Company        string
 	CustomerNumber string
 	Category       string
 	Currency       string
@@ -21,6 +22,7 @@ type Params struct {
 }
 
 type AccountCreationParams struct {
+	Company        string
 	CustomerNumber string
 	Category       string
 	Currency       string
@@ -40,7 +42,7 @@ xmlns:acc="http://temenos.com/ACCOUNTCREATEINDIVIDUAL">
     <soapenv:Body>
         <iib:AccountOpeningSuperApp>
             <WebRequestCommon>
-                <company></company>
+                <company>%s</company>
                 <password>%s</password>
                 <userName>%s</userName>
             </WebRequestCommon>
@@ -63,6 +65,7 @@ xmlns:acc="http://temenos.com/ACCOUNTCREATEINDIVIDUAL">
 </soapenv:Envelope>`,
 		param.Password,
 		param.Username,
+		param.Company,
 		param.CustomerNumber,
 		param.Category,
 		param.Currency,
