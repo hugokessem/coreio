@@ -63,9 +63,9 @@ xmlns:acc="http://temenos.com/ACCOUNTCREATEINDIVIDUAL">
         </iib:AccountOpeningSuperApp>
     </soapenv:Body>
 </soapenv:Envelope>`,
+		param.Company,
 		param.Password,
 		param.Username,
-		param.Company,
 		param.CustomerNumber,
 		param.Category,
 		param.Currency,

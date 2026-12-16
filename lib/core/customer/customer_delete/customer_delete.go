@@ -9,12 +9,14 @@ import (
 type Param struct {
 	Username       string
 	Password       string
+	Company        string
 	CustomerNumber string
 	Url            string
 	Header         map[string]string
 }
 
 type CustomerDeleteParam struct {
+	Company        string
 	CustomerNumber string
 	Url            string
 	Header         map[string]string
@@ -26,7 +28,7 @@ func NewCustomerDelete(param Param) string {
 	<soapenv:Body>
 		<iib:DeleteCustomerIDSuperApp>
 			<WebRequestCommon>
-				<company/>
+				<company>%s</company>
 				<password>%s</password>
 				<userName>%s</userName>
 			</WebRequestCommon>
@@ -35,7 +37,7 @@ func NewCustomerDelete(param Param) string {
 			</CUSTOMERCREATEINDIVIDUALType>
 		</iib:DeleteCustomerIDSuperApp>
 	</soapenv:Body>
-	</soapenv:Envelope>`, param.Password, param.Username, param.CustomerNumber)
+	</soapenv:Envelope>`, param.Company, param.Password, param.Username, param.CustomerNumber)
 }
 
 type Envelope struct {

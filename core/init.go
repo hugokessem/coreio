@@ -2247,6 +2247,7 @@ func (c *CBECoreAPI) CustomerDelete(ctx context.Context, param CustomerDeletePar
 	params := customerdelete.Param{
 		Username:       c.config.Username,
 		Password:       c.config.Password,
+		Company:        param.Company,
 		CustomerNumber: param.CustomerNumber,
 		Url:            param.Url,
 		Header:         param.Header,
@@ -2284,6 +2285,7 @@ func (c *CBECoreAPI) ActionAutorization(ctx context.Context, param ActionAutoriz
 	params := actionautorization.Param{
 		Username:       c.config.Username,
 		Password:       c.config.Password,
+		Company:        param.Company,
 		CustomerNumber: param.CustomerNumber,
 		Url:            param.Url,
 		Header:         param.Header,
